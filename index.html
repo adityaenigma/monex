@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Currency Converter - Clean UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+      .glass-alert {
+        background: rgba(255, 255, 255, 0.15) !important;
+        backdrop-filter: blur(16px) !important;
+        border-radius: 16px !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        color: #e0e7ff !important;
+      }
+
+      .glass-btn {
+        background: linear-gradient(135deg, #6366f1, #818cf8);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 999px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+
+      .glass-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.6);
+      }
+    </style>
+
+    <style>
+      /* Chrome, Safari, Edge, Opera se buttons hatane ke liye */
+      input::-webkit-outer-spin-button,
+      input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      /* Firefox se buttons hatane ke liye */
+      input[type="number"] {
+        -moz-appearance: textfield;
+      }
+
+      body {
+        background: radial-gradient(circle at center, #312e81 0%, #030712 100%);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      }
+
+      input,
+      select {
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        color: #fafaf9 !important;
+      }
+
+      option {
+        background: #030712;
+      }
+      /* Custom Scrollbar for Dropdown/List */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #4c1d95; /* Aapka Purple Color */
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body class="p-6">
+    <div
+      class="app glass-panel w-full max-w-5xl rounded-[40px] overflow-hidden flex flex-col md:flex-row"
+    >
+      <div
+        class="w-full md:w-1/2 p-10 lg:p-16 border-b md:border-b-0 md:border-r border-white/10"
+      >
+        <header class="mb-12">
+          <h1 class="text-5xl font-extrabold text-[#fafaf9] leading-tight mb-4">
+            Currency<br /><span class="text-indigo-400">Converter</span>
+          </h1>
+          <p class="text-gray-400 text-lg">
+            Modern exchange for the digital age.
+          </p>
+        </header>
+
+        <div class="space-y-10">
+          <div class="space-y-3">
+            <label
+              class="text-xs font-bold text-indigo-300 uppercase tracking-widest ml-1"
+              >Amount to Convert</label
+            >
+            <input
+              id="amount"
+              type="number"
+              placeholder="0.00"
+              class="w-full text-3xl px-8 py-6 rounded-3xl focus:ring-4 focus:ring-indigo-500/30 outline-none transition-all font-bold placeholder:text-gray-600"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-6">
+            <div class="from space-y-3">
+              <label
+                class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-1"
+                >From</label
+              >
+              <div
+                class="container flex items-center p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-indigo-500/50 transition-colors"
+              >
+                <img
+                  src="https://www.worldometers.info/img/flags/us-flag.gif"
+                  class="w-8 h-5 rounded-sm mr-3 shadow-lg"
+                  id="fromFlag"
+                />
+                <select
+                  id="fromCurrency"
+                  class="bg-transparent border-none text-base font-semibold w-full outline-none cursor-pointer"
+                ></select>
+              </div>
+            </div>
+            <div class="to space-y-3">
+              <label
+                class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-1"
+                >To</label
+              >
+              <div
+                class="container flex items-center p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-indigo-500/50 transition-colors"
+              >
+                <img
+                  src="https://www.worldometers.info/img/flags/in-flag.gif"
+                  class="w-8 h-5 rounded-sm mr-3 shadow-lg"
+                  id="toFlag"
+                />
+                <select
+                  id="toCurrency"
+                  class="bg-transparent border-none text-base font-semibold w-full outline-none cursor-pointer"
+                ></select>
+              </div>
+            </div>
+          </div>
+
+          <button
+            id="convertBtn"
+            class="w-full py-6 rounded-3xl text-xl font-extrabold text-white shadow-2xl transition-all transform hover:scale-[1.02] active:scale-95"
+            style="
+              background: linear-gradient(135deg, #4c1d95 0%, #312e81 100%);
+            "
+          >
+            Convert Now
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="w-full md:w-1/2 p-10 lg:p-16 flex flex-col justify-center items-center text-center bg-white/[0.01]"
+      >
+        <div class="space-y-2">
+          <div
+            class="inline-flex items-center px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-bold uppercase tracking-widest mb-4"
+          >
+            <span
+              class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"
+            ></span>
+            Live Market Rate
+          </div>
+        </div>
+
+        <div id="convertedAmount" class="display my-8">
+          <p
+            class="text-[60px] md:text-[90px] leading-none font-extrabold text-white tracking-tighter drop-shadow-2xl"
+          >
+            0.00
+          </p>
+          <p class="text-2xl font-semibold text-indigo-300 mt-4"></p>
+        </div>
+
+        <div
+          class="w-full max-w-sm p-8 rounded-[32px] bg-white/5 border border-white/10 text-left backdrop-blur-md"
+        >
+          <div
+            id="exchange-rate"
+            class="flex justify-between items-center mb-4 pb-4 border-b border-white/10"
+          >
+            <span class="text-gray-500 font-medium">Exchange Rate</span>
+            <span class="text-white font-mono font-bold text-lg"
+              >1 USD = 83.42 INR</span
+            >
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-500 font-medium">Last Updated</span>
+            <span
+              class="text-indigo-400 font-semibold uppercase text-xs tracking-tighter"
+              id="liveTime"
+              >Dec 30, 2025 • 21:00</span
+            >
+          </div>
+        </div>
+
+        <footer class="mt-auto pt-12">
+          <p class="text-gray-600 text-xs font-medium">
+            © Currency Converter Pro • Premium Financial Tool
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
